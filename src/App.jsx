@@ -118,6 +118,47 @@ function BrandMark() {
   </span>;
 }
 
+
+
+function LeadForm({ t }) {
+  const [status, setStatus] = useState("idle");
+  const submitLead = async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    setStatus("sending");
+    try {
+      const response = await fetch("https://fixall-leads.fixall.workers.dev/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: data.get("name"),
+          contact: data.get("contact"),
+          message: data.get("task"),
+          website: data.get("website"),
+        }),
+      });
+      const result = await response.json();
+      if (!result.ok) throw new Error("send failed");
+      form.reset();
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
+  };
+  return (
+    <form className="contact-form" onSubmit={submitLead}>
+      <label>{t.name}<input required name="name" maxLength="100" placeholder="..." /></label>
+      <label>{t.email}<input required name="contact" maxLength="150" placeholder="..." /></label>
+      <label>{t.task}<textarea required name="task" rows="4" maxLength="3000" placeholder="..." /></label>
+      <input name="website" tabIndex="-1" autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px", opacity: 0 }} />
+      <button className="button button-primary" type="submit" disabled={status === "sending"}>{t.send}<Icon name="arrow" size={19}/></button>
+      {status === "sent" && <p className="form-message">{t.sent}</p>}
+      {status === "error" && <p className="form-message">Ошибка отправки, попробуйте ещё раз · Errore, riprova · Error, please try again</p>}
+    </form>
+  );
+}
+
 export default function App() {
   const [language, setLanguage] = useState("RU");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -229,13 +270,7 @@ export default function App() {
 
         <section className="contact-section" id="contact">
           <div className="contact-copy"><span className="eyebrow">LET'S START</span><h2>{t.contactTitle}</h2><p>{t.contactText}</p><div className="contact-decoration"><BrandMark/><span>FIXALL / YOUR TASK, OUR NEXT PROJECT</span></div></div>
-          <form className="contact-form" onSubmit={submitDemo}>
-            <label>{t.name}<input required name="name" placeholder="..." /></label>
-            <label>{t.email}<input required name="contact" placeholder="..." /></label>
-            <label>{t.task}<textarea required name="task" rows="4" placeholder="..." /></label>
-            <button className="button button-primary" type="submit">{t.send}<Icon name="arrow" size={19}/></button>
-            {sent && <p className="form-message">{t.sent}</p>}
-          </form>
+          <LeadForm t={t} />
         </section>
       </main>
       <footer className="footer"><a className="brand" href="#home"><BrandMark/><span>Fix<span className="brand-accent">All</span></span></a><p>{t.footer}</p><span className="footer-copy">© {new Date().getFullYear()} FIXALL</span></footer>
