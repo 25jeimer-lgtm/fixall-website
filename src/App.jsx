@@ -1,4 +1,4 @@
-aimport { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import "./App.css";
 
 const translations = {
@@ -210,6 +210,19 @@ export default function App() {
     <header className="topbar">
       <a className="brand" href="#home" onClick={()=>setMenuOpen(false)}><BrandMark/><span>Fix<span className="brand-accent">All</span></span></a>
       <div className="topbar-right"><span className="topbar-caption">{t.tagline}</span>
+        <label className="topbar-language" aria-label={t.languageLabel} style={{display:"flex",alignItems:"center",gap:7,border:"1px solid rgba(145,176,220,.25)",borderRadius:9,padding:"7px 10px",background:"rgba(10,21,39,.72)",color:"#f4f7ff"}}>
+          <span className="topbar-language-label" style={{fontSize:10,letterSpacing:".12em",opacity:.72}}>{t.languageLabel}</span>
+          <select value={language} onChange={(event)=>setLanguage(event.target.value)} aria-label={t.languageLabel} style={{background:"transparent",color:"inherit",border:0,outline:0,fontWeight:700,fontSize:13,cursor:"pointer"}}>
+            <option value="RU" style={{background:"#0a1527"}}>RU</option><option value="EN" style={{background:"#0a1527"}}>EN</option><option value="IT" style={{background:"#0a1527"}}>IT</option><option value="RO" style={{background:"#0a1527"}}>RO</option><option value="ES" style={{background:"#0a1527"}}>ES</option>
+          </select>
+        </label>
+        {/* language selection is also available in the navigation panel */}
+        <span style={{display:"none"}}>{t.languageLabel}</span>
+        <button className={`menu-trigger ${menuOpen?"is-open":""}`} onClick={()=>setMenuOpen(!menuOpen)} aria-label={menuOpen?t.closeMenu:t.openMenu} aria-expanded={menuOpen}><span>{t.menu}</span><Icon name={menuOpen?"close":"menu"} size={21}/></button>
+      </div>
+            <option value="RU">RU</option><option value="EN">EN</option><option value="IT">IT</option><option value="RO">RO</option><option value="ES">ES</option>
+          </select>
+        </label>
         <button className={`menu-trigger ${menuOpen?"is-open":""}`} onClick={()=>setMenuOpen(!menuOpen)} aria-label={menuOpen?t.closeMenu:t.openMenu} aria-expanded={menuOpen}><span>{t.menu}</span><Icon name={menuOpen?"close":"menu"} size={21}/></button>
       </div>
     </header>
