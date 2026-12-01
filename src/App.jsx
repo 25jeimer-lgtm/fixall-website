@@ -1,8 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./App.css";
 
 const translations = {
   RU: {
+    heroMeta: "Работаем с запросами из разных стран", category: "Что нужно сделать", choose: "Выберите категорию",
+    cats: ["Сайт", "Дизайн / логотип", "Боты / автоматизация", "Тексты / переводы", "Маркетинг / реклама", "Помощь бизнесу", "Другая задача"],
+    phTask: "Что нужно сделать, для кого и к какому сроку", error: "Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз.",
     tagline: "Решаем любые онлайн-задачи",
     title: "Ваш надёжный партнёр для любых задач",
     subtitle: "Сайты, дизайн, боты, тексты, переводы, маркетинг и помощь бизнесу — в одном месте.",
@@ -33,12 +36,15 @@ const translations = {
     contactText: "Опишите задачу — мы свяжемся с вами, уточним детали и подготовим предложение.",
     name: "Ваше имя",
     email: "Email или Telegram",
-    task: "Кратко опишите задачу",
+    task: "Кратко опишите задачу (необязательно)",
     send: "Отправить заявку",
     footer: "Решаем задачи. Помогаем двигаться дальше.",
-    sent: "Спасибо! Форма пока работает в демонстрационном режиме. Для приёма реальных заявок её нужно подключить к серверу."
+    sent: "Спасибо! Заявка отправлена. Мы свяжемся с вами, уточним детали и согласуем стоимость и сроки."
   },
   EN: {
+    heroMeta: "We handle requests from different countries", category: "What do you need", choose: "Choose a category",
+    cats: ["Website", "Design / logo", "Bots / automation", "Content / translation", "Marketing / advertising", "Business support", "Other task"],
+    phTask: "What you need, for whom and by when", error: "Could not send your request. Check your connection and try again.",
     tagline: "We solve online tasks",
     title: "Your reliable partner for every task",
     subtitle: "Websites, design, bots, content, translations, marketing and business support — all in one place.",
@@ -51,9 +57,12 @@ const translations = {
     steps: [["01","Tell us about your task","Describe what you need and the result you expect."],["02","Get an estimate","We clarify the scope, timeline, price and best approach."],["03","Confirm the order","Once the details are agreed, work can begin."],["04","Receive the result","We deliver the work and discuss any necessary revisions."]],
     aboutTitle: "About FixAll", aboutText: "FixAll helps individuals and businesses with practical digital and operational tasks. We review each request, estimate it and find an appropriate way to get it done.", aboutNote: "Every task is assessed individually. Price and timeline are confirmed before work starts.",
     faqTitle: "Frequently asked questions", faqs: [["What can I ask FixAll to do?","Websites, design, bots, content, translations, marketing or another task — send us a description and we will assess it."],["How much does it cost?","The price depends on scope and complexity. We provide an estimate before work begins."],["How long will it take?","Timing depends on the task and is agreed before the order is confirmed."],["Can I contact you in another language?","Yes. Send your request in the language you are comfortable with."]],
-    contactTitle: "Tell us what you need", contactText: "Describe your task. We will get in touch, clarify the details and prepare an offer.", name: "Your name", email: "Email or Telegram", task: "Briefly describe your task", send: "Send request", footer: "Solving tasks. Helping you move forward.", sent: "Thank you! This form is currently a demo. It needs a backend connection to receive real requests."
+    contactTitle: "Tell us what you need", contactText: "Describe your task. We will get in touch, clarify the details and prepare an offer.", name: "Your name", email: "Email or Telegram", task: "Briefly describe your task (optional)", send: "Send request", footer: "Solving tasks. Helping you move forward.", sent: "Thank you! Your request has been sent. We will contact you, clarify the details and agree on price and timeline."
   },
   IT: {
+    heroMeta: "Gestiamo richieste da diversi Paesi", category: "Di cosa hai bisogno", choose: "Scegli una categoria",
+    cats: ["Sito web", "Design / logo", "Bot / automazione", "Testi / traduzioni", "Marketing / pubblicità", "Supporto alle attività", "Altra richiesta"],
+    phTask: "Cosa ti serve, per chi e entro quando", error: "Invio non riuscito. Controlla la connessione e riprova.",
     tagline: "Risolviamo attività online", title: "Il tuo partner affidabile per ogni progetto",
     subtitle: "Siti web, design, bot, testi, traduzioni, marketing e supporto alle attività — in un unico posto.",
     primary: "Invia una richiesta", secondary: "Scopri i servizi", menu: "MENU",
@@ -63,9 +72,12 @@ const translations = {
     processTitle: "Un processo semplice, dalla richiesta al risultato", steps: [["01","Raccontaci la tua esigenza","Descrivi cosa serve e quale risultato desideri."],["02","Ricevi una valutazione","Definiamo dettagli, tempi, prezzo e modalità."],["03","Conferma l'ordine","Dopo aver concordato tutto, iniziamo il lavoro."],["04","Ricevi il risultato","Consegniamo il lavoro e concordiamo eventuali modifiche."]],
     aboutTitle: "Chi è FixAll", aboutText: "FixAll aiuta privati e aziende con attività digitali e organizzative. Esaminiamo ogni richiesta e individuiamo il modo più adatto per realizzarla.", aboutNote: "Ogni richiesta viene valutata singolarmente. Prezzo e tempi sono confermati prima dell'inizio.",
     faqTitle: "Domande frequenti", faqs: [["Per quali attività posso contattarvi?","Siti web, design, bot, testi, traduzioni, marketing o altro: inviaci una descrizione."],["Quanto costa?","Il prezzo dipende dall'attività. Forniamo una stima prima di iniziare."],["Quanto tempo serve?","I tempi dipendono dal progetto e vengono concordati in anticipo."],["Posso scrivervi in un'altra lingua?","Sì, puoi inviare la richiesta nella lingua che preferisci."]],
-    contactTitle: "Raccontaci cosa ti serve", contactText: "Descrivi la tua richiesta: ti contatteremo per chiarire i dettagli e preparare una proposta.", name: "Il tuo nome", email: "Email o Telegram", task: "Descrivi brevemente la richiesta", send: "Invia richiesta", footer: "Risolviamo problemi. Ti aiutiamo ad andare avanti.", sent: "Grazie! Il modulo è in modalità dimostrativa e deve essere collegato al server per ricevere richieste reali."
+    contactTitle: "Raccontaci cosa ti serve", contactText: "Descrivi la tua richiesta: ti contatteremo per chiarire i dettagli e preparare una proposta.", name: "Il tuo nome", email: "Email o Telegram", task: "Descrivi brevemente la richiesta (facoltativo)", send: "Invia richiesta", footer: "Risolviamo problemi. Ti aiutiamo ad andare avanti.", sent: "Grazie! Richiesta inviata. Ti contatteremo per chiarire i dettagli e concordare prezzo e tempi."
   },
   RO: {
+    heroMeta: "Primim cereri din diferite țări", category: "De ce ai nevoie", choose: "Alege o categorie",
+    cats: ["Site web", "Design / logo", "Boți / automatizare", "Texte / traduceri", "Marketing / publicitate", "Sprijin pentru afaceri", "Altă sarcină"],
+    phTask: "Ce ai nevoie, pentru cine și până când", error: "Cererea nu a putut fi trimisă. Verifică conexiunea și încearcă din nou.",
     tagline: "Rezolvăm sarcini online", title: "Partenerul tău de încredere pentru orice sarcină",
     subtitle: "Site-uri, design, boți, texte, traduceri, marketing și sprijin pentru afaceri — într-un singur loc.",
     primary: "Trimite o cerere", secondary: "Vezi serviciile", menu: "MENIU",
@@ -75,9 +87,12 @@ const translations = {
     processTitle: "Un proces clar, de la cerere la rezultat", steps: [["01","Spune-ne despre sarcină","Descrie ce ai nevoie și ce rezultat aștepți."],["02","Primești o estimare","Clarificăm detaliile, termenul, prețul și abordarea."],["03","Confirmi comanda","După ce stabilim condițiile, începem lucrul."],["04","Primești rezultatul","Predăm lucrarea și discutăm eventualele modificări."]],
     aboutTitle: "Despre FixAll", aboutText: "FixAll ajută persoanele și companiile cu sarcini digitale și organizatorice. Analizăm fiecare cerere și alegem o metodă potrivită de realizare.", aboutNote: "Fiecare sarcină este evaluată individual. Prețul și termenul sunt confirmate înainte de începere.",
     faqTitle: "Întrebări frecvente", faqs: [["Cu ce solicitări vă pot contacta?","Site-uri, design, boți, texte, traduceri, marketing sau alte sarcini."],["Cât costă?","Prețul depinde de volum și complexitate. Îți comunicăm estimarea înainte de începere."],["Cât durează?","Termenul depinde de sarcină și este stabilit în prealabil."],["Pot scrie în altă limbă?","Da. Trimite cererea în limba preferată."]],
-    contactTitle: "Spune-ne de ce ai nevoie", contactText: "Descrie sarcina. Te vom contacta pentru detalii și o ofertă.", name: "Numele tău", email: "Email sau Telegram", task: "Descrie pe scurt sarcina", send: "Trimite cererea", footer: "Rezolvăm sarcini. Te ajutăm să mergi mai departe.", sent: "Mulțumim! Formularul este demonstrativ și trebuie conectat la server pentru cereri reale."
+    contactTitle: "Spune-ne de ce ai nevoie", contactText: "Descrie sarcina. Te vom contacta pentru detalii și o ofertă.", name: "Numele tău", email: "Email sau Telegram", task: "Descrie pe scurt sarcina (opțional)", send: "Trimite cererea", footer: "Rezolvăm sarcini. Te ajutăm să mergi mai departe.", sent: "Mulțumim! Cererea a fost trimisă. Te vom contacta pentru detalii și pentru a stabili prețul și termenul."
   },
   ES: {
+    heroMeta: "Atendemos solicitudes de distintos países", category: "Qué necesitas", choose: "Elige una categoría",
+    cats: ["Sitio web", "Diseño / logotipo", "Bots / automatización", "Textos / traducciones", "Marketing / publicidad", "Apoyo empresarial", "Otra tarea"],
+    phTask: "Qué necesitas, para quién y para cuándo", error: "No se pudo enviar la solicitud. Comprueba la conexión e inténtalo de nuevo.",
     tagline: "Resolvemos tareas online", title: "Tu socio de confianza para cualquier tarea",
     subtitle: "Webs, diseño, bots, textos, traducciones, marketing y apoyo empresarial — todo en un solo lugar.",
     primary: "Enviar solicitud", secondary: "Ver servicios", menu: "MENÚ",
@@ -87,7 +102,7 @@ const translations = {
     processTitle: "Un proceso claro, de la solicitud al resultado", steps: [["01","Cuéntanos tu tarea","Describe qué necesitas y qué resultado esperas."],["02","Recibe una estimación","Aclaramos el alcance, el plazo, el precio y el enfoque."],["03","Confirma el pedido","Cuando acordemos los detalles, comenzaremos."],["04","Recibe el resultado","Entregamos el trabajo y acordamos los cambios necesarios."]],
     aboutTitle: "Sobre FixAll", aboutText: "FixAll ayuda a particulares y empresas con tareas digitales y organizativas. Revisamos cada solicitud y buscamos la forma adecuada de realizarla.", aboutNote: "Cada tarea se evalúa individualmente. El precio y el plazo se confirman antes de empezar.",
     faqTitle: "Preguntas frecuentes", faqs: [["¿Qué tareas puedo solicitar?","Webs, diseño, bots, textos, traducciones, marketing u otra tarea. Envíanos una descripción."],["¿Cuánto cuesta?","El precio depende del alcance y la complejidad. Te damos una estimación antes de empezar."],["¿Cuánto tardará?","El plazo depende de la tarea y se acuerda antes de confirmar el pedido."],["¿Puedo escribir en otro idioma?","Sí. Puedes enviar tu solicitud en el idioma que prefieras."]],
-    contactTitle: "Cuéntanos qué necesitas", contactText: "Describe tu tarea. Nos pondremos en contacto para aclarar los detalles y preparar una propuesta.", name: "Tu nombre", email: "Email o Telegram", task: "Describe brevemente tu tarea", send: "Enviar solicitud", footer: "Resolvemos tareas. Te ayudamos a avanzar.", sent: "¡Gracias! El formulario está en modo demostración y necesita conexión al servidor para recibir solicitudes reales."
+    contactTitle: "Cuéntanos qué necesitas", contactText: "Describe tu tarea. Nos pondremos en contacto para aclarar los detalles y preparar una propuesta.", name: "Tu nombre", email: "Email o Telegram", task: "Describe brevemente tu tarea (opcional)", send: "Enviar solicitud", footer: "Resolvemos tareas. Te ayudamos a avanzar.", sent: "¡Gracias! Solicitud enviada. Nos pondremos en contacto contigo para aclarar los detalles y acordar el precio y el plazo."
   }
 };
 
@@ -120,12 +135,23 @@ function BrandMark() {
 
 
 
-function LeadForm({ t }) {
+const CATEGORY_RU = ["Сайт", "Дизайн / логотип", "Боты / автоматизация", "Тексты / переводы", "Маркетинг / реклама", "Помощь бизнесу", "Другая задача"];
+
+const selectStyle = {
+  width: "100%", border: "1px solid rgba(145,176,220,.22)", borderRadius: 10, outline: "none",
+  background: "#0a1527 url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%2370bdff' stroke-width='2'/></svg>\") no-repeat right 15px center",
+  color: "#f4f7ff", padding: "14px 40px 14px 15px", fontSize: 16, appearance: "none", WebkitAppearance: "none",
+};
+
+function LeadForm({ t, language }) {
   const [status, setStatus] = useState("idle");
   const submitLead = async (event) => {
     event.preventDefault();
+    if (status === "sending") return;
     const form = event.currentTarget;
     const data = new FormData(form);
+    const category = CATEGORY_RU[Number(data.get("category"))] || CATEGORY_RU[CATEGORY_RU.length - 1];
+    const description = String(data.get("task") || "").trim();
     setStatus("sending");
     try {
       const response = await fetch("https://fixall-leads.fixall.workers.dev/lead", {
@@ -134,7 +160,7 @@ function LeadForm({ t }) {
         body: JSON.stringify({
           name: data.get("name"),
           contact: data.get("contact"),
-          message: data.get("task"),
+          message: `Категория: ${category} · Язык сайта: ${language}\n\n${description || "(описание не указано)"}`,
           website: data.get("website"),
         }),
       });
@@ -148,13 +174,19 @@ function LeadForm({ t }) {
   };
   return (
     <form className="contact-form" onSubmit={submitLead}>
-      <label>{t.name}<input required name="name" maxLength="100" placeholder="..." /></label>
-      <label>{t.email}<input required name="contact" maxLength="150" placeholder="..." /></label>
-      <label>{t.task}<textarea required name="task" rows="4" maxLength="3000" placeholder="..." /></label>
+      <label>{t.category}
+        <select required name="category" defaultValue="" style={selectStyle}>
+          <option value="" disabled>{t.choose}</option>
+          {t.cats.map((label, index) => <option key={index} value={index} style={{ background: "#0a1527", color: "#f4f7ff" }}>{label}</option>)}
+        </select>
+      </label>
+      <label>{t.name}<input required name="name" maxLength="100" autoComplete="name" /></label>
+      <label>{t.email}<input required name="contact" maxLength="150" placeholder="email · Telegram · WhatsApp" /></label>
+      <label>{t.task}<textarea name="task" rows="4" maxLength="2800" placeholder={t.phTask} /></label>
       <input name="website" tabIndex="-1" autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px", opacity: 0 }} />
       <button className="button button-primary" type="submit" disabled={status === "sending"}>{t.send}<Icon name="arrow" size={19}/></button>
-      {status === "sent" && <p className="form-message">{t.sent}</p>}
-      {status === "error" && <p className="form-message">Ошибка отправки, попробуйте ещё раз · Errore, riprova · Error, please try again</p>}
+      {status === "sent" && <p className="form-message" role="status">{t.sent}</p>}
+      {status === "error" && <p className="form-message" role="alert" style={{ color: "#ff9a9a" }}>{t.error}</p>}
     </form>
   );
 }
@@ -163,7 +195,6 @@ export default function App() {
   const [language, setLanguage] = useState("RU");
   const [menuOpen, setMenuOpen] = useState(false);
   const [faqOpen, setFaqOpen] = useState(0);
-  const [sent, setSent] = useState(false);
   const t = translations[language];
 
   const goTo = (id) => {
@@ -171,10 +202,9 @@ export default function App() {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const submitDemo = (event) => {
-    event.preventDefault();
-    setSent(true);
-  };
+  useEffect(() => {
+    document.documentElement.lang = language.toLowerCase();
+  }, [language]);
 
   return (
     <div className="site-shell">
@@ -228,7 +258,7 @@ export default function App() {
               <button className="button button-primary" onClick={() => goTo("contact")}>{t.primary}<Icon name="arrow" size={19}/></button>
               <button className="button button-secondary" onClick={() => goTo("services")}>{t.secondary}</button>
             </div>
-            <div className="hero-meta"><span><i/> Работаем с запросами из разных стран</span><span className="meta-divider"/><span>RU · EN · IT · RO · ES</span></div>
+            <div className="hero-meta"><span><i/> {t.heroMeta}</span><span className="meta-divider"/><span>RU · EN · IT · RO · ES</span></div>
           </div>
           <div className="hero-art" aria-hidden="true">
             <div className="orbit orbit-a"/><div className="orbit orbit-b"/><div className="orbit orbit-c"/>
@@ -270,7 +300,7 @@ export default function App() {
 
         <section className="contact-section" id="contact">
           <div className="contact-copy"><span className="eyebrow">LET'S START</span><h2>{t.contactTitle}</h2><p>{t.contactText}</p><div className="contact-decoration"><BrandMark/><span>FIXALL / YOUR TASK, OUR NEXT PROJECT</span></div></div>
-          <LeadForm t={t} />
+          <LeadForm t={t} language={language} />
         </section>
       </main>
       <footer className="footer"><a className="brand" href="#home"><BrandMark/><span>Fix<span className="brand-accent">All</span></span></a><p>{t.footer}</p><span className="footer-copy">© {new Date().getFullYear()} FIXALL</span></footer>
